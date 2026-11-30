@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="css/ios.css">
+<title>Log in to Facebook</title>
+</head>
+<body>
+<div class="app plain">
+  <div class="login">
+    <div class="login-inner">
+      <svg class="mark" viewBox="0 0 36 36"><path fill="#1877F2" d="M36 18C36 8.06 27.94 0 18 0S0 8.06 0 18c0 8.98 6.58 16.43 15.19 17.78V23.2h-4.57V18h4.57v-3.97c0-4.51 2.69-7 6.8-7 1.97 0 4.03.35 4.03.35v4.43h-2.27c-2.24 0-2.94 1.39-2.94 2.81V18h5l-.8 5.2h-4.2v12.58C29.42 34.43 36 26.98 36 18z"/></svg>
+      <h1>facebook</h1>
+      <p class="sub">Connect with friends and the world around you.</p>
+      <form id="loginForm">
+        <input id="email" placeholder="Email or phone number" autocomplete="username">
+        <input id="pass" type="password" placeholder="Password" autocomplete="current-password">
+        <button class="btn-primary" type="submit">Log in</button>
+        <a class="forgot" href="#">Forgotten password?</a>
+        <div class="divider">or</div>
+        <button class="btn-green" type="button" id="createBtn">Create new account</button>
+      </form>
+      <p class="foot">Meta © 2026<br>English (US) · Español · Français · 中文</p>
+    </div>
+  </div>
+</div>
+<script src="js/app.js"></script>
+<script>
+document.getElementById("loginForm").addEventListener("submit", e => {
+  e.preventDefault();
+  localStorage.setItem("fbclone.logged","1");
+  location.href = "home.html";
+});
+document.getElementById("createBtn").addEventListener("click", () => {
+  localStorage.setItem("fbclone.logged","1");
+  location.href = "home.html";
+});
+</script>
+</body>
+</html>

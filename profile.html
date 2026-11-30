@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="css/ios.css">
+<title>Profile</title>
+</head>
+<body>
+<div id="sprite-host"></div>
+<div class="app">
+
+<header class="navbar">
+  <div class="navbar-inner">
+    <a class="navlink" href="home.html"><svg class="ico"><use href="#i-back"/></svg>Home</a>
+    <span class="title" data-bind="name"></span>
+    <div class="spacer"></div>
+    <a class="navlink" href="messages.html"><svg class="ico"><use href="#i-msg"/></svg></a>
+  </div>
+</header>
+
+<div class="scroll">
+  <div class="cover" data-img="cover">
+    <button class="edit-cover" data-open-edit><svg class="ico ico-14"><use href="#i-camera"/></svg>Edit cover photo</button>
+  </div>
+  <div class="phead">
+    <div class="avatar-row">
+      <div class="pavatar-wrap">
+        <div class="pavatar" data-img="avatar"></div>
+        <button class="cam" data-open-edit><svg class="ico ico-14"><use href="#i-camera"/></svg></button>
+      </div>
+      <div class="pbtns">
+        <button class="btn primary">Add to story</button>
+        <button class="btn secondary" data-open-edit>Edit profile</button>
+      </div>
+    </div>
+    <h1 class="pname" data-bind="name"></h1>
+    <div class="pfriends">482 friends · <span data-bind="city"></span></div>
+    <div class="segmented">
+      <a href="#" class="active">Posts</a>
+      <a href="#">About</a>
+      <a href="#">Friends</a>
+      <a href="#">Photos</a>
+      <a href="#">More</a>
+    </div>
+  </div>
+
+  <div class="group">
+    <h3>Intro</h3>
+    <div class="row"><svg class="ico"><use href="#i-work"/></svg><span>Works at <b data-bind="work"></b></span></div>
+    <div class="row"><svg class="ico"><use href="#i-school"/></svg><span>Studied at <b data-bind="school"></b></span></div>
+    <div class="row"><svg class="ico"><use href="#i-pin"/></svg><span>Lives in <b data-bind="city"></b></span></div>
+    <div class="row"><svg class="ico"><use href="#i-heart"/></svg><span data-bind="bio"></span></div>
+    <div class="row"><svg class="ico"><use href="#i-events"/></svg><span>Born <b data-bind="dob"></b></span></div>
+    <div class="row action" data-open-edit><svg class="ico"><use href="#i-edit"/></svg><span>Edit details</span></div>
+  </div>
+
+  <div class="group">
+    <h3>Photos</h3>
+    <div class="photos">
+      <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&q=80">
+      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&q=80">
+      <img src="https://images.unsplash.com/photo-1531218150217-54595bc2b934?w=400&q=80">
+      <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&q=80">
+      <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=400&q=80">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80">
+    </div>
+  </div>
+
+  <div class="group">
+    <h3>Friends</h3>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-bottom:14px">
+      <div><div style="aspect-ratio:1;border-radius:8px;background-size:cover;background-position:center;background-image:url(https://randomuser.me/api/portraits/women/44.jpg)"></div><div style="font-size:13px;padding-top:4px">Megan Ellis</div></div>
+      <div><div style="aspect-ratio:1;border-radius:8px;background-size:cover;background-position:center;background-image:url(https://randomuser.me/api/portraits/men/32.jpg)"></div><div style="font-size:13px;padding-top:4px">Chris Whitaker</div></div>
+      <div><div style="aspect-ratio:1;border-radius:8px;background-size:cover;background-position:center;background-image:url(https://randomuser.me/api/portraits/women/68.jpg)"></div><div style="font-size:13px;padding-top:4px">Danielle Ross</div></div>
+    </div>
+  </div>
+
+  <div class="section-gap"></div>
+  <article class="post">
+    <div class="post-h">
+      <div class="av" data-img="avatar"></div>
+      <div class="who"><b data-bind="name"></b><div class="meta">Just now · <svg class="ico ico-14"><use href="#i-globe"/></svg></div></div>
+      <button class="more"><svg class="ico"><use href="#i-dots"/></svg></button>
+    </div>
+    <div class="post-body"><p>New here. Austin traffic still undefeated. What'd I miss?</p></div>
+    <div class="counts"><div class="reacts"><span class="b">👍</span></div><span>34</span><div class="spacer"></div><span>9 comments</span></div>
+    <div class="actions">
+      <button data-like><svg class="ico"><use href="#i-like"/></svg>Like</button>
+      <button data-comment><svg class="ico"><use href="#i-comment"/></svg>Comment</button>
+      <button><svg class="ico"><use href="#i-share"/></svg>Share</button>
+    </div>
+    <div class="comments"><div class="comment-form"><div class="av" data-img="avatar"></div><input placeholder="Write a comment..."></div></div>
+  </article>
+  <div class="section-gap"></div>
+  <article class="post">
+    <div class="post-h">
+      <div class="av" data-img="avatar"></div>
+      <div class="who"><b data-bind="name"></b><div class="meta">March 14 · <svg class="ico ico-14"><use href="#i-globe"/></svg></div></div>
+      <button class="more"><svg class="ico"><use href="#i-dots"/></svg></button>
+    </div>
+    <div class="post-body"><p>30 years old today and my knees already sound like a bag of chips. Thanks for all the messages, y'all.</p></div>
+    <img class="post-img" src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=900&q=80">
+    <div class="counts"><div class="reacts"><span class="h">❤️</span></div><span>211</span><div class="spacer"></div><span>58 comments</span></div>
+    <div class="actions">
+      <button data-like><svg class="ico"><use href="#i-like"/></svg>Like</button>
+      <button data-comment><svg class="ico"><use href="#i-comment"/></svg>Comment</button>
+      <button><svg class="ico"><use href="#i-share"/></svg>Share</button>
+    </div>
+    <div class="comments"><div class="comment-form"><div class="av" data-img="avatar"></div><input placeholder="Write a comment..."></div></div>
+  </article>
+</div>
+
+<nav class="tabbar">
+  <a class="tab" href="home.html"><svg class="ico"><use href="#i-home"/></svg><span>Home</span></a>
+  <a class="tab" href="#"><svg class="ico"><use href="#i-friends"/></svg><span>Friends</span></a>
+  <a class="tab" href="#"><svg class="ico"><use href="#i-video"/></svg><span>Video</span></a>
+  <a class="tab" href="#"><svg class="ico"><use href="#i-market"/></svg><span>Marketplace</span></a>
+  <a class="tab" href="#"><svg class="ico"><use href="#i-bell"/></svg><span class="badge">7</span><span>Alerts</span></a>
+  <a class="tab active" href="profile.html"><svg class="ico"><use href="#i-menu"/></svg><span>Menu</span></a>
+</nav>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="editSheet">
+  <div class="grabber"></div>
+  <div class="sheet-h">
+    <button data-close-sheet>Cancel</button>
+    <b>Edit profile</b>
+    <button class="bold" id="saveProfile">Save</button>
+  </div>
+  <div class="sheet-body">
+    <div class="igroup">
+      <label class="filebtn">Change profile photo<span>Choose</span><input type="file" accept="image/*" id="avatarFile"></label>
+      <label class="filebtn">Change cover photo<span>Choose</span><input type="file" accept="image/*" id="coverFile"></label>
+    </div>
+    <div class="igroup">
+      <div class="ifield"><label>Name</label><input id="fName"></div>
+      <div class="ifield"><label>Bio</label><input id="fBio"></div>
+      <div class="ifield"><label>Birthday</label><input id="fDob"></div>
+      <div class="ifield"><label>Lives in</label><input id="fCity"></div>
+      <div class="ifield"><label>Works at</label><input id="fWork"></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

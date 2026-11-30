@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="css/ios.css">
+<title>Admin · Facebook</title>
+<style>
+.adm{max-width:680px;margin:0 auto;padding:0 0 90px}
+.chip{margin-left:auto;font-size:12px;font-weight:700;padding:5px 10px;border-radius:20px;
+background:#E4E6EB;color:var(--label2)}
+.chip.on{background:#E3F8E7;color:#0A7B22}
+
+/* gate */
+.gate{max-width:400px;margin:0 auto;padding:40px 22px 0;text-align:center}
+.gate .mark{width:56px;height:56px;margin:0 auto 14px}
+.gate h1{font-size:24px;font-weight:800;letter-spacing:-.5px;margin-bottom:6px}
+.gate p{font-size:15px;color:var(--label2);margin-bottom:22px}
+.gate input{width:100%;height:48px;border:1px solid #CED0D4;border-radius:10px;padding:0 14px;
+font-size:16px;margin-bottom:10px;outline:none;font-family:inherit;background:var(--fill)}
+.gate input:focus{border-color:var(--fb);background:var(--card)}
+.gate .btn-primary{width:100%;height:48px;border-radius:10px;background:var(--fb);color:#fff;
+font-size:16px;font-weight:700;border:0;font-family:inherit;cursor:pointer}
+
+/* preview header */
+.pvhead{position:relative;background:var(--card);margin-bottom:8px}
+.pvcover{height:180px;background:#dfe3e8 center/cover;position:relative}
+.pvcover .up{position:absolute;right:12px;bottom:12px;background:rgba(255,255,255,.95);border:0;
+border-radius:8px;padding:8px 12px;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;
+display:flex;align-items:center;gap:6px;color:var(--label)}
+.pvbody{padding:0 16px 16px}
+.pvav{width:104px;height:104px;border-radius:50%;border:4px solid #fff;background:#dfe3e8 center/cover;
+margin-top:-40px;position:relative}
+.pvav .up{position:absolute;right:-2px;bottom:-2px;width:32px;height:32px;border-radius:50%;
+background:var(--fill);border:2px solid #fff;display:grid;place-items:center;cursor:pointer}
+.pvname{font-size:22px;font-weight:800;letter-spacing:-.5px;margin-top:8px}
+.pvsub{font-size:14px;color:var(--label2)}
+.pvhead input[type=file]{display:none}
+
+/* groups */
+.grp{background:var(--card);padding:14px 16px;margin-bottom:8px}
+.grp h2{font-size:13px;font-weight:800;color:var(--label2);letter-spacing:.5px;
+text-transform:uppercase;margin-bottom:10px}
+.grp label{display:block;font-size:13px;font-weight:600;color:var(--label2);margin:0 0 4px}
+.grp input,.grp textarea{width:100%;border:1px solid var(--sep);border-radius:8px;padding:10px 12px;
+font-size:15px;font-family:inherit;margin-bottom:12px;outline:none;background:var(--card)}
+.grp input:focus,.grp textarea:focus{border-color:var(--fb)}
+.grp textarea{resize:vertical;min-height:72px}
+.grp .hint{font-size:12.5px;color:var(--label3);margin:-8px 0 12px}
+.btn{border:0;border-radius:8px;height:42px;font-size:15px;font-weight:700;font-family:inherit;
+display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;width:100%}
+.btn.primary{background:var(--fb);color:#fff}
+.btn.ghost{background:#E4E6EB;color:var(--label)}
+
+/* sticky bar */
+.savebar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:680px;
+z-index:340;display:flex;gap:8px;padding:10px 12px calc(10px + var(--sab));
+background:rgba(255,255,255,.96);backdrop-filter:blur(20px);border-top:1px solid var(--sep)}
+.savebar .btn{height:44px}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:80px;transform:translate(-50%,14px);background:#1c1c1e;color:#fff;
+font-size:14px;font-weight:600;padding:11px 18px;border-radius:22px;opacity:0;pointer-events:none;
+transition:.25s;z-index:600;max-width:88vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.err{background:#B3261E}
+</style>
+</head>
+<body>
+<div id="sprite-host"></div>
+<div class="app">
+
+<header class="navbar">
+  <div class="navbar-inner">
+    <a href="home.html"><svg class="fblogo" viewBox="0 0 36 36"><path fill="#1877F2" d="M36 18C36 8.06 27.94 0 18 0S0 8.06 0 18c0 8.98 6.58 16.43 15.19 17.78V23.2h-4.57V18h4.57v-3.97c0-4.51 2.69-7 6.8-7 1.97 0 4.03.35 4.03.35v4.43h-2.27c-2.24 0-2.94 1.39-2.94 2.81V18h5l-.8 5.2h-4.2v12.58C29.42 34.43 36 26.98 36 18z"/></svg></a>
+    <span class="title">Admin</span>
+    <span class="chip" id="chip">Signed out</span>
+  </div>
+</header>
+
+<main class="adm">
+
+  <section class="gate" id="gate">
+    <svg class="mark" viewBox="0 0 36 36"><path fill="#1877F2" d="M36 18C36 8.06 27.94 0 18 0S0 8.06 0 18c0 8.98 6.58 16.43 15.19 17.78V23.2h-4.57V18h4.57v-3.97c0-4.51 2.69-7 6.8-7 1.97 0 4.03.35 4.03.35v4.43h-2.27c-2.24 0-2.94 1.39-2.94 2.81V18h5l-.8 5.2h-4.2v12.58C29.42 34.43 36 26.98 36 18z"/></svg>
+    <h1>Profile admin</h1>
+    <p>Sign in to publish the profile that appears on the site.</p>
+    <input id="u" placeholder="Username" autocomplete="username" value="admin">
+    <input id="p" type="password" placeholder="Password" autocomplete="current-password">
+    <button class="btn primary" id="loginBtn">Log in</button>
+  </section>
+
+  <section id="editor" hidden>
+    <div class="pvhead">
+      <div class="pvcover" id="coverPrev">
+        <button class="up" id="coverBtn"><svg class="ico ico-14"><use href="#i-camera"/></svg>Change cover</button>
+        <input type="file" accept="image/*" id="coverFile">
+      </div>
+      <div class="pvbody">
+        <div class="pvav" id="avPrev">
+          <button class="up" id="avBtn"><svg class="ico ico-14"><use href="#i-camera"/></svg></button>
+          <input type="file" accept="image/*" id="avFile">
+        </div>
+        <div class="pvname" id="namePrev">—</div>
+        <div class="pvsub">This is how the public profile will look</div>
+      </div>
+    </div>
+
+    <div class="grp">
+      <h2>Basics</h2>
+      <label>Name</label>
+      <input id="name" placeholder="Full name">
+      <label>Bio</label>
+      <textarea id="bio" placeholder="Short line shown under the name"></textarea>
+      <label>Date of birth</label>
+      <input id="dob" placeholder="March 14, 1996">
+    </div>
+
+    <div class="grp">
+      <h2>Location</h2>
+      <label>Lives in</label>
+      <input id="city" placeholder="City, State">
+      <label>From</label>
+      <input id="hometown" placeholder="Hometown">
+    </div>
+
+    <div class="grp">
+      <h2>Work and education</h2>
+      <label>Works at</label>
+      <input id="work" placeholder="Employer">
+      <label>Studied at</label>
+      <input id="school" placeholder="School">
+    </div>
+
+    <div class="grp">
+      <h2>New post</h2>
+      <textarea id="postBody" placeholder="Publish to the feed as this profile..."></textarea>
+      <div class="hint">Appears at the top of the home feed once published.</div>
+      <button class="btn ghost" id="postBtn">Publish post</button>
+    </div>
+
+    <div class="grp">
+      <h2>Session</h2>
+      <button class="btn ghost" id="outBtn">Log out</button>
+    </div>
+  </section>
+
+</main>
+
+<div class="savebar" id="savebar" hidden>
+  <a class="btn ghost" href="profile.html" target="_blank">View profile</a>
+  <button class="btn primary" id="saveBtn">Save profile</button>
+</div>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="js/app.js"></script>
+<script>
+const API = "api";
+let profile = { id: 1 };
+
+const toast = document.getElementById("toast");
+function say(msg, ok = true) {
+  toast.textContent = msg;
+  toast.className = "toast on" + (ok ? "" : " err");
+  clearTimeout(say.t);
+  say.t = setTimeout(() => toast.className = "toast", 3200);
+}
+
+async function api(path, opts = {}) {
+  const r = await fetch(`${API}/${path}`, { credentials: "include", ...opts });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || `HTTP ${r.status}`);
+  return d;
+}
+
+function fill(p) {
+  profile = p;
+  document.getElementById("name").value = p.name || "";
+  document.getElementById("bio").value = p.bio || "";
+  document.getElementById("dob").value = p.dob || "";
+  document.getElementById("city").value = p.city || "";
+  document.getElementById("hometown").value = p.hometown || "";
+  document.getElementById("work").value = p.work || "";
+  document.getElementById("school").value = p.school || "";
+  document.getElementById("namePrev").textContent = p.name || "—";
+  document.getElementById("coverPrev").style.backgroundImage = p.cover ? `url("${p.cover}")` : "";
+  document.getElementById("avPrev").style.backgroundImage = p.avatar ? `url("${p.avatar}")` : "";
+}
+
+async function boot() {
+  const me = await api("me.php");
+  if (me.logged && me.role === "admin") {
+    document.getElementById("chip").textContent = "Signed in";
+    document.getElementById("chip").classList.add("on");
+    document.getElementById("gate").hidden = true;
+    document.getElementById("editor").hidden = false;
+    document.getElementById("savebar").hidden = false;
+    fill(await api("profile.php?id=1"));
+  }
+}
+
+document.getElementById("loginBtn").addEventListener("click", async () => {
+  try {
+    await api("login.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        username: document.getElementById("u").value.trim(),
+        password: document.getElementById("p").value
+      })
+    });
+    say("Signed in");
+    boot();
+  } catch (e) { say(e.message, false); }
+});
+
+document.getElementById("p").addEventListener("keydown", e => {
+  if (e.key === "Enter") document.getElementById("loginBtn").click();
+});
+
+async function upload(file, kind) {
+  const fd = new FormData();
+  fd.append("file", file);
+  const out = await api("upload.php", { method: "POST", body: fd });
+  await api("profile.php", {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ id: profile.id, [kind]: out.url })
+  });
+  const target = kind === "avatar" ? "avPrev" : "coverPrev";
+  document.getElementById(target).style.backgroundImage = `url("${out.url}")`;
+  say("Photo updated");
+}
+
+document.getElementById("avBtn").addEventListener("click", () => document.getElementById("avFile").click());
+document.getElementById("coverBtn").addEventListener("click", () => document.getElementById("coverFile").click());
+document.getElementById("avFile").addEventListener("change", e =>
+  e.target.files[0] && upload(e.target.files[0], "avatar").catch(x => say(x.message, false)));
+document.getElementById("coverFile").addEventListener("change", e =>
+  e.target.files[0] && upload(e.target.files[0], "cover").catch(x => say(x.message, false)));
+
+document.getElementById("name").addEventListener("input", e => {
+  document.getElementById("namePrev").textContent = e.target.value || "—";
+});
+
+document.getElementById("saveBtn").addEventListener("click", async () => {
+  try {
+    const payload = { id: profile.id };
+    ["name","bio","dob","city","hometown","work","school"].forEach(k => {
+      payload[k] = document.getElementById(k).value;
+    });
+    await api("profile.php", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    say("Profile saved");
+  } catch (e) { say(e.message, false); }
+});
+
+document.getElementById("postBtn").addEventListener("click", async () => {
+  const body = document.getElementById("postBody").value.trim();
+  if (!body) return say("Write something first", false);
+  try {
+    await api("posts.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ body })
+    });
+    document.getElementById("postBody").value = "";
+    say("Post published");
+  } catch (e) { say(e.message, false); }
+});
+
+document.getElementById("outBtn").addEventListener("click", async () => {
+  await api("logout.php");
+  location.reload();
+});
+
+boot().catch(() => {});
+</script>
+</body>
+</html>
